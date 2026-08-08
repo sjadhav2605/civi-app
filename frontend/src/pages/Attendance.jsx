@@ -17,7 +17,7 @@ const Attendance = () => {
   useEffect(() => {
     const fetchContractors = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/contractors');
+        const res = await axios.get('https://civi-app.onrender.com/api/contractors');
         setContractors(res.data.data);
       } catch (err) {
         console.error(err);
@@ -36,7 +36,7 @@ const Attendance = () => {
     }
     setLoading(true);
     try {
-      const res = await axios.get(`http://localhost:5000/api/employees?contractorId=${filters.contractorId}`);
+      const res = await axios.get(`https://civi-app.onrender.com/api/employees?contractorId=${filters.contractorId}`);
       
       // Initialize attendance state for each employee
       const emps = res.data.data.map(emp => ({
@@ -63,7 +63,7 @@ const Attendance = () => {
   const submitAttendance = async (index) => {
     const emp = employees[index];
     try {
-      await axios.post('http://localhost:5000/api/attendance', {
+      await axios.post('https://civi-app.onrender.com/api/attendance', {
         employeeId: emp.id,
         attendanceDate: filters.date,
         status: emp.attendanceStatus,

@@ -25,8 +25,8 @@ const Employees = () => {
   const fetchData = async () => {
     try {
       const [empRes, conRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/employees'),
-        axios.get('http://localhost:5000/api/contractors')
+        axios.get('https://civi-app.onrender.com/api/employees'),
+        axios.get('https://civi-app.onrender.com/api/contractors')
       ]);
       setEmployees(empRes.data.data);
       setContractors(conRes.data.data);
@@ -72,10 +72,10 @@ const Employees = () => {
     e.preventDefault();
     try {
       if (editId) {
-        await axios.put(`http://localhost:5000/api/employees/${editId}`, formData);
+        await axios.put(`https://civi-app.onrender.com/api/employees/${editId}`, formData);
         Swal.fire('Success', 'Employee updated successfully', 'success');
       } else {
-        await axios.post('http://localhost:5000/api/employees', formData);
+        await axios.post('https://civi-app.onrender.com/api/employees', formData);
         Swal.fire('Success', 'Employee created successfully', 'success');
       }
       handleClose();
@@ -97,7 +97,7 @@ const Employees = () => {
 
     if (result.isConfirmed) {
       try {
-        await axios.delete(`http://localhost:5000/api/employees/${id}`);
+        await axios.delete(`https://civi-app.onrender.com/api/employees/${id}`);
         Swal.fire('Deleted!', 'Employee has been deleted.', 'success');
         fetchData();
       } catch (err) {

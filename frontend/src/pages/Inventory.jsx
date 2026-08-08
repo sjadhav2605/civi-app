@@ -21,9 +21,9 @@ const Inventory = () => {
     try {
       const headers = { Authorization: `Bearer ${localStorage.getItem('token')}` };
       const [invRes, projRes, matRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/inventory', { headers }),
-        axios.get('http://localhost:5000/api/projects', { headers }),
-        axios.get('http://localhost:5000/api/materials', { headers })
+        axios.get('https://civi-app.onrender.com/api/inventory', { headers }),
+        axios.get('https://civi-app.onrender.com/api/projects', { headers }),
+        axios.get('https://civi-app.onrender.com/api/materials', { headers })
       ]);
       setInventories(invRes.data.data);
       setProjects(projRes.data.data);
@@ -48,7 +48,7 @@ const Inventory = () => {
       if (type === 'add') payload.quantityReceived = formData.quantity;
       if (type === 'use') payload.quantityUsed = formData.quantity;
 
-      await axios.post(`http://localhost:5000/api/inventory/${type}`, payload, {
+      await axios.post(`https://civi-app.onrender.com/api/inventory/${type}`, payload, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       

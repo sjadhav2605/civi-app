@@ -23,7 +23,7 @@ const Contractors = () => {
 
   const fetchContractors = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/contractors');
+      const res = await axios.get('https://civi-app.onrender.com/api/contractors');
       setContractors(res.data.data);
     } catch (err) {
       console.error(err);
@@ -67,10 +67,10 @@ const Contractors = () => {
     e.preventDefault();
     try {
       if (editId) {
-        await axios.put(`http://localhost:5000/api/contractors/${editId}`, formData);
+        await axios.put(`https://civi-app.onrender.com/api/contractors/${editId}`, formData);
         Swal.fire('Success', 'Contractor updated successfully', 'success');
       } else {
-        await axios.post('http://localhost:5000/api/contractors', formData);
+        await axios.post('https://civi-app.onrender.com/api/contractors', formData);
         Swal.fire('Success', 'Contractor created successfully', 'success');
       }
       handleClose();
@@ -93,7 +93,7 @@ const Contractors = () => {
 
     if (result.isConfirmed) {
       try {
-        await axios.delete(`http://localhost:5000/api/contractors/${id}`);
+        await axios.delete(`https://civi-app.onrender.com/api/contractors/${id}`);
         Swal.fire('Deleted!', 'Contractor has been deleted.', 'success');
         fetchContractors();
       } catch (err) {

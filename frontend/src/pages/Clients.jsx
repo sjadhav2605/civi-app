@@ -26,7 +26,7 @@ const Clients = () => {
 
   const loadClients = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/clients', {
+      const res = await axios.get('https://civi-app.onrender.com/api/clients', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setClients(res.data.data);
@@ -65,12 +65,12 @@ const Clients = () => {
     e.preventDefault();
     try {
       if (editMode) {
-        await axios.put(`http://localhost:5000/api/clients/${currentId}`, formData, {
+        await axios.put(`https://civi-app.onrender.com/api/clients/${currentId}`, formData, {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         Swal.fire('Updated!', 'Client has been updated.', 'success');
       } else {
-        await axios.post('http://localhost:5000/api/clients', formData, {
+        await axios.post('https://civi-app.onrender.com/api/clients', formData, {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         Swal.fire('Added!', 'New client has been added.', 'success');
@@ -95,7 +95,7 @@ const Clients = () => {
 
     if (result.isConfirmed) {
       try {
-        await axios.delete(`http://localhost:5000/api/clients/${id}`, {
+        await axios.delete(`https://civi-app.onrender.com/api/clients/${id}`, {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         Swal.fire('Deleted!', 'Client has been deleted.', 'success');

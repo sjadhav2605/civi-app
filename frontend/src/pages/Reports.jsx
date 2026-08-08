@@ -18,7 +18,7 @@ const Reports = () => {
   const fetchReport = async (autoFilter = '') => {
     setLoading(true);
     try {
-      let url = 'http://localhost:5000/api/reports/';
+      let url = 'https://civi-app.onrender.com/api/reports/';
       if (reportType === 'daily') {
         url += `daily?date=${date}`;
       } else {
@@ -54,7 +54,7 @@ const Reports = () => {
   }, [location]);
 
   const handleExport = (format) => {
-    let url = `http://localhost:5000/api/reports/export/${format}?type=${reportType}`;
+    let url = `https://civi-app.onrender.com/api/reports/export/${format}?type=${reportType}`;
     if (reportType === 'daily') {
       url += `&date=${date}`;
     } else {

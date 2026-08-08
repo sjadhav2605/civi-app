@@ -30,7 +30,7 @@ const Projects = () => {
 
   const loadProjects = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/projects', {
+      const res = await axios.get('https://civi-app.onrender.com/api/projects', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setProjects(res.data.data);
@@ -41,7 +41,7 @@ const Projects = () => {
 
   const loadClients = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/clients', {
+      const res = await axios.get('https://civi-app.onrender.com/api/clients', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setClients(res.data.data.filter(c => c.status === 'Active'));
@@ -89,12 +89,12 @@ const Projects = () => {
       if (!dataToSubmit.clientId) dataToSubmit.clientId = null;
 
       if (editMode) {
-        await axios.put(`http://localhost:5000/api/projects/${currentId}`, dataToSubmit, {
+        await axios.put(`https://civi-app.onrender.com/api/projects/${currentId}`, dataToSubmit, {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         Swal.fire('Updated!', 'Project has been updated.', 'success');
       } else {
-        await axios.post('http://localhost:5000/api/projects', dataToSubmit, {
+        await axios.post('https://civi-app.onrender.com/api/projects', dataToSubmit, {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         Swal.fire('Added!', 'New project has been added.', 'success');
@@ -119,7 +119,7 @@ const Projects = () => {
 
     if (result.isConfirmed) {
       try {
-        await axios.delete(`http://localhost:5000/api/projects/${id}`, {
+        await axios.delete(`https://civi-app.onrender.com/api/projects/${id}`, {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         Swal.fire('Deleted!', 'Project has been deleted.', 'success');

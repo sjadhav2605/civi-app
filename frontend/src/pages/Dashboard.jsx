@@ -19,7 +19,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/dashboard', {
+        const res = await axios.get('https://civi-app.onrender.com/api/dashboard', {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         setStats(res.data.data);

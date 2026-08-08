@@ -16,7 +16,7 @@ const Materials = () => {
 
   const fetchMaterials = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/materials', {
+      const res = await axios.get('https://civi-app.onrender.com/api/materials', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setMaterials(res.data.data);
@@ -28,7 +28,7 @@ const Materials = () => {
 
   const fetchVendors = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/vendors', {
+      const res = await axios.get('https://civi-app.onrender.com/api/vendors', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setVendors(res.data.data);
@@ -49,7 +49,7 @@ const Materials = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/materials', formData, {
+      await axios.post('https://civi-app.onrender.com/api/materials', formData, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       Swal.fire('Success', 'Material item added successfully', 'success');
@@ -65,7 +65,7 @@ const Materials = () => {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this item?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/materials/${id}`, {
+        await axios.delete(`https://civi-app.onrender.com/api/materials/${id}`, {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         Swal.fire('Deleted', 'Material item deleted', 'success');

@@ -25,7 +25,7 @@ const Vendors = () => {
 
   const loadVendors = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/vendors', {
+      const res = await axios.get('https://civi-app.onrender.com/api/vendors', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setVendors(res.data.data);
@@ -70,12 +70,12 @@ const Vendors = () => {
     e.preventDefault();
     try {
       if (editMode) {
-        await axios.put(`http://localhost:5000/api/vendors/${currentId}`, formData, {
+        await axios.put(`https://civi-app.onrender.com/api/vendors/${currentId}`, formData, {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         Swal.fire('Updated!', 'Vendor has been updated.', 'success');
       } else {
-        await axios.post('http://localhost:5000/api/vendors', formData, {
+        await axios.post('https://civi-app.onrender.com/api/vendors', formData, {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         Swal.fire('Added!', 'New vendor has been added.', 'success');
@@ -100,7 +100,7 @@ const Vendors = () => {
 
     if (result.isConfirmed) {
       try {
-        await axios.delete(`http://localhost:5000/api/vendors/${id}`, {
+        await axios.delete(`https://civi-app.onrender.com/api/vendors/${id}`, {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         });
         Swal.fire('Deleted!', 'Vendor has been deleted.', 'success');
