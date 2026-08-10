@@ -95,7 +95,7 @@ const Reports = () => {
       </Row>
 
       <Card className="shadow-sm border-0 mb-4">
-        <Card.Body className="p-4">
+        <Card.Body className="p-3 p-md-4">
           <Row className="align-items-end g-3">
             <Col md={3}>
               <Form.Group>

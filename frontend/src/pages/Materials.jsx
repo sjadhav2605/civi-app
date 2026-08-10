@@ -78,8 +78,8 @@ const Materials = () => {
   };
 
   return (
-    <Box sx={{ width: '100%', p: 3 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+    <Box sx={{ width: '100%', p: { xs: 1, sm: 2, md: 3 } }}>
+      <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 2, justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' }, mb: 3 }}>
         <Typography variant="h4" fontWeight="bold">Vendor Items (Materials)</Typography>
         <Button variant="contained" color="primary" startIcon={<AddIcon />} onClick={() => setOpen(true)}>
           Add Item

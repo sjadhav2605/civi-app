@@ -104,7 +104,7 @@ const Contractors = () => {
 
   return (
     <Container fluid>
-      <Row className="mb-4 align-items-center">
+      <Row className="mb-4 align-items-center flex-column flex-sm-row gap-3 text-center text-sm-start">
         <Col>
           <h3 className="fw-bold text-dark mb-0">Contractors</h3>
           <p className="text-muted mb-0">Manage your contractor details and records</p>

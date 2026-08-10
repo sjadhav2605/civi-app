@@ -3,7 +3,8 @@ import axios from 'axios';
 import { 
   Box, Typography, Button, Paper, Table, TableBody, TableCell, 
   TableContainer, TableHead, TableRow, Dialog, DialogTitle, 
-  DialogContent, DialogActions, TextField, MenuItem, Chip 
+  DialogContent, DialogActions, TextField, MenuItem, Chip,
+  Tabs, Tab
 } from '@mui/material';
 import { Add as AddIcon, Remove as RemoveIcon } from '@mui/icons-material';
 import Swal from 'sweetalert2';
@@ -14,6 +15,7 @@ const Inventory = () => {
   const [materials, setMaterials] = useState([]);
   const [openAdd, setOpenAdd] = useState(false);
   const [openUse, setOpenUse] = useState(false);
+  const [activeTab, setActiveTab] = useState(0);
   
   const [formData, setFormData] = useState({ projectId: '', materialId: '', quantity: '' });
 
@@ -64,11 +66,11 @@ const Inventory = () => {
   };
 
   return (
-    <Box sx={{ width: '100%', p: 3 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+    <Box sx={{ width: '100%', p: { xs: 1, sm: 2, md: 3 } }}>
+      <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 2, justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' }, mb: 3 }}>
         <Typography variant="h4" fontWeight="bold">Site Inventory Stock</Typography>
-        <Box>
-          <Button variant="contained" color="success" startIcon={<AddIcon />} sx={{ mr: 2 }} onClick={() => setOpenAdd(true)}>
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+          <Button variant="contained" color="success" startIcon={<AddIcon />} onClick={() => setOpenAdd(true)}>
             Receive Stock
           </Button>
           <Button variant="contained" color="warning" startIcon={<RemoveIcon />} onClick={() => setOpenUse(true)}>
@@ -77,38 +79,54 @@ const Inventory = () => {
         </Box>
       </Box>
 
+      <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 2, bgcolor: 'background.paper', borderRadius: 1 }}>
+        <Tabs value={activeTab} onChange={(e, newValue) => setActiveTab(newValue)} variant="scrollable" scrollButtons="auto">
+          <Tab label="Received Stock" />
+          <Tab label="Used Stock" />
+          <Tab label="Remaining Stock" />
+        </Tabs>
+      </Box>
+
       <TableContainer component={Paper} elevation={3} sx={{ borderRadius: 2 }}>
         <Table>
           <TableHead sx={{ bgcolor: '#f3f4f6' }}>
             <TableRow>
               <TableCell sx={{ fontWeight: 'bold' }}>Project Name</TableCell>
               <TableCell sx={{ fontWeight: 'bold' }}>Material Item</TableCell>
-              <TableCell sx={{ fontWeight: 'bold' }}>Total Received</TableCell>
-              <TableCell sx={{ fontWeight: 'bold' }}>Total Used</TableCell>
-              <TableCell sx={{ fontWeight: 'bold' }}>Current Stock</TableCell>
-              <TableCell sx={{ fontWeight: 'bold' }}>Status</TableCell>
+              {activeTab === 0 && <TableCell sx={{ fontWeight: 'bold' }}>Total Received</TableCell>}
+              {activeTab === 1 && <TableCell sx={{ fontWeight: 'bold' }}>Total Used</TableCell>}
+              {activeTab === 2 && (
+                <>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Current Stock</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold' }}>Status</TableCell>
+                </>
+              )}
             </TableRow>
           </TableHead>
           <TableBody>
             {inventories.length === 0 ? (
-              <TableRow><TableCell colSpan={6} align="center">No inventory records found.</TableCell></TableRow>
+              <TableRow><TableCell colSpan={activeTab === 2 ? 4 : 3} align="center">No inventory records found.</TableCell></TableRow>
             ) : (
               inventories.map((inv) => (
                 <TableRow key={inv.id} hover>
                   <TableCell>{inv.project ? inv.project.projectName : 'N/A'}</TableCell>
                   <TableCell>{inv.material ? inv.material.itemName : 'N/A'}</TableCell>
-                  <TableCell>{inv.quantityReceived} {inv.material?.unit}</TableCell>
-                  <TableCell>{inv.quantityUsed} {inv.material?.unit}</TableCell>
-                  <TableCell sx={{ fontWeight: 'bold', color: '#1f2937' }}>
-                    {inv.currentStock} {inv.material?.unit}
-                  </TableCell>
-                  <TableCell>
-                    <Chip 
-                      label={inv.currentStock > 10 ? 'In Stock' : (inv.currentStock > 0 ? 'Low Stock' : 'Out of Stock')} 
-                      color={inv.currentStock > 10 ? 'success' : (inv.currentStock > 0 ? 'warning' : 'error')}
-                      size="small"
-                    />
-                  </TableCell>
+                  {activeTab === 0 && <TableCell>{inv.quantityReceived} {inv.material?.unit}</TableCell>}
+                  {activeTab === 1 && <TableCell>{inv.quantityUsed} {inv.material?.unit}</TableCell>}
+                  {activeTab === 2 && (
+                    <>
+                      <TableCell sx={{ fontWeight: 'bold', color: '#1f2937' }}>
+                        {inv.currentStock} {inv.material?.unit}
+                      </TableCell>
+                      <TableCell>
+                        <Chip 
+                          label={inv.currentStock > 10 ? 'In Stock' : (inv.currentStock > 0 ? 'Low Stock' : 'Out of Stock')} 
+                          color={inv.currentStock > 10 ? 'success' : (inv.currentStock > 0 ? 'warning' : 'error')}
+                          size="small"
+                        />
+                      </TableCell>
+                    </>
+                  )}
                 </TableRow>
               ))
             )}

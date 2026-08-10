@@ -106,7 +106,7 @@ const Dashboard = () => {
 
   return (
     <Fade in={true} timeout={500}>
-      <Box sx={{ width: '100%', px: { xs: 1, md: 2 }, py: 2, height: 'calc(100vh - 70px)', display: 'flex', flexDirection: 'column' }}>
+      <Box sx={{ width: '100%', px: { xs: 1, md: 2 }, py: 2, minHeight: 'calc(100vh - 70px)', display: 'flex', flexDirection: 'column' }}>
         
         {/* Compact Header */}
         <Box mb={2} display="flex" justifyContent="space-between" alignItems="center">
